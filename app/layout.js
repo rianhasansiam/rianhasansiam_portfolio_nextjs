@@ -3,6 +3,7 @@ import { Space_Grotesk } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { CustomToastProvider } from '../components/CustomToast'
+import { projects } from '../data/projects'
 
 const siteUrl = 'https://rianhasansiam.dev'
 const siteName = 'Rian Hasan Siam Portfolio'
@@ -42,9 +43,21 @@ export const metadata = {
   applicationName: siteName,
   title: {
     default: pageTitle,
-    template: `%s | ${siteName}`,
+    template: `%s | Rian Hasan Siam - Full Stack Developer`,
   },
   description: pageDescription,
+  keywords: [
+    'Full Stack Developer',
+    'React Developer',
+    'Next.js Developer',
+    'Node.js Developer',
+    'Software Engineer',
+    'JavaScript Developer',
+    'TypeScript Developer',
+    'MERN Stack Developer',
+    'Web Developer Dhaka',
+    'Rian Hasan Siam',
+  ],
   authors: [{ name: 'Rian Hasan Siam', url: siteUrl }],
   creator: 'Rian Hasan Siam',
   publisher: 'Rian Hasan Siam',
@@ -111,6 +124,14 @@ export const metadata = {
     title: siteName,
   },
   referrer: 'origin-when-cross-origin',
+  // Search engine ownership verification.
+  // Replace the placeholder values after registering each property.
+  verification: {
+    google: 'o0ITg_Kp3lyt5HgEM9kQ9v4p7gqHEDNZirD-a6fcsq8',
+    other: {
+      'msvalidate.01': 'DC6AA23B8D69BEC4C9E3E1151878F273',
+    },
+  },
 }
 
 const personStructuredData = {
@@ -176,6 +197,44 @@ const webpageStructuredData = {
   inLanguage: 'en',
 }
 
+const projectsStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  '@id': `${siteUrl}/#projects`,
+  name: 'Portfolio Projects by Rian Hasan Siam',
+  itemListElement: projects.map((project, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'CreativeWork',
+      name: project.title,
+      headline: project.title,
+      description: project.longDescription || project.description,
+      url: project.liveUrl,
+      image: `${siteUrl}${project.image}`,
+      keywords: project.technologies.join(', '),
+      genre: project.tag,
+      ...(project.githubUrl ? { codeRepository: project.githubUrl } : {}),
+      creator: { '@id': personId },
+      author: { '@id': personId },
+      inLanguage: 'en',
+    },
+  })),
+}
+
+const breadcrumbStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
+    { '@type': 'ListItem', position: 2, name: 'About', item: `${siteUrl}/#about` },
+    { '@type': 'ListItem', position: 3, name: 'Skills', item: `${siteUrl}/#skills` },
+    { '@type': 'ListItem', position: 4, name: 'Projects', item: `${siteUrl}/#projects` },
+    { '@type': 'ListItem', position: 5, name: 'Education', item: `${siteUrl}/#education` },
+    { '@type': 'ListItem', position: 6, name: 'Contact', item: `${siteUrl}/#contact` },
+  ],
+}
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="scroll-smooth">
@@ -191,6 +250,14 @@ export default function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(webpageStructuredData) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsStructuredData) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }}
         />
       </head>
       <body className={spaceGrotesk.className}>

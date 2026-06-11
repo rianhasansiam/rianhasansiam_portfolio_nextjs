@@ -3,9 +3,14 @@ const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ['@splinetool/runtime', '@splinetool/react-spline'],
   images: {
-    domains: ['img.icons8.com'],
-    unoptimized: true,
-    formats: ['image/webp', 'image/avif'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'img.icons8.com',
+        pathname: '/**',
+      },
+    ],
+    formats: ['image/avif', 'image/webp'],
   },
   compress: true,
   poweredByHeader: false,

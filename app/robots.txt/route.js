@@ -1,16 +1,16 @@
 export async function GET() {
   const robots = `User-agent: *
 Allow: /
+
 Disallow: /api/
-Disallow: /admin/
-Disallow: /private/
 
 Sitemap: https://rianhasansiam.dev/sitemap.xml
-Host: rianhasansiam.me`
+Host: https://rianhasansiam.dev`
 
   return new Response(robots, {
     headers: {
       'Content-Type': 'text/plain',
+      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
     },
   })
 }

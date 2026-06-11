@@ -25,7 +25,7 @@ const skills = [
   { name: 'Neon', image: 'https://img.icons8.com/?size=100&id=44080&format=png&color=40C057', category: 'cloud-services', level: 90 },
   { name: 'Firebase', image: 'https://img.icons8.com/?size=100&id=62452&format=png&color=000000', category: 'cloud-services', level: 80 },
   { name: 'Git', image: 'https://img.icons8.com/?size=100&id=20906&format=png&color=000000', category: 'dev-tools', level: 90 },
-  { name: 'N8n', image: '/n8n.png', category: 'automation', level: 65 },
+  { name: 'N8n', image: '/N8N.png', category: 'automation', level: 65 },
   { name: 'GitHub', image: 'https://img.icons8.com/?size=100&id=3tC9EQumUAuq&format=png&color=FFFFFF', category: 'dev-tools', level: 90 },
   { name: 'Figma', image: 'https://img.icons8.com/?size=100&id=zfHRZ6i1Wg0U&format=png&color=000000', category: 'design-media', level: 80 },
   { name: 'Filmora', image: 'https://img.icons8.com/?size=100&id=3GKqWSMI7o9v&format=png&color=000000', category: 'design-media', level: 70 },

@@ -40,7 +40,7 @@ const Navbar = () => {
               <div className="relative w-10 h-10 rounded-full overflow-hidden border border-white/10 group-hover:border-purple-500/30 transition-all duration-300">
                 <Image
                   src="/rianface.jpg"
-                  alt="R"
+                  alt="Rian Hasan Siam logo"
                   fill
                   sizes="40px"
                   className="w-full h-full object-cover"

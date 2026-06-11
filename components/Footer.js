@@ -59,7 +59,7 @@ const Footer = () => {
                     <div className="relative w-10 h-10 rounded-full overflow-hidden border border-white/10">
                       <Image
                         src="/rianface.jpg"
-                        alt="R"
+                        alt="Rian Hasan Siam logo"
                         fill
                         sizes="40px"
                         className="w-full h-full object-cover"

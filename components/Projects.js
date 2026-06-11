@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
@@ -6,150 +6,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ExternalLink, Eye, X, Github, ArrowUpRight } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 import Image from 'next/image'
+import { projects } from '../data/projects'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const projects = [
-  {
-    id: 1,
-    title: 'ByteEdu',
-    description: 'Production-ready multi-tenant school and college management SaaS platform with four dedicated panels.',
-    longDescription: 'ByteEdu is a real-world EdTech SaaS platform where multiple institutions can operate securely on one system with complete data isolation. It combines institution-aware architecture, role-based workflows, secure API guards, caching, and responsive dashboard experiences across SuperAdmin, Admin, Teacher, and Student panels.',
-    image: '/byteEdu.png',
-    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL', 'Redis', 'NextAuth.js', 'Redux Toolkit'],
-    liveUrl: 'https://byte-edu-bd.vercel.app',
-    githubUrl: 'https://github.com/rianhasansiam/ByteEdu',
-    featured: true,
-    tag: 'SaaS · EdTech',
-    panels: [
-      { title: 'SuperAdmin Panel', description: 'Manage institutions, subscription plans, billing, global users, and platform-wide notices.' },
-      { title: 'Admin Panel', description: 'Run school operations across students, teachers, classes, sections, attendance, assignments, and institution notices.' },
-      { title: 'Teacher Panel', description: 'View assigned classes, access student rosters, mark daily attendance, and review attendance history.' },
-      { title: 'Student Panel', description: 'View profile details, attendance records, routines, exam schedules, results, and notices.' },
-    ],
-    highlights: [
-      'Multi-tenant data isolation with institutionId',
-      'Role-based access control across four user types',
-      'Secure authentication and guarded APIs',
-      'Redis plus Next.js caching strategy',
-      'Cache invalidation after data mutations',
-      'Responsive dashboard UI with production-focused architecture',
-    ],
-    demoCredentials: [
-      { role: 'SuperAdmin', email: 'superadmin@gmail.com', password: 'SuperAdmin123' },
-      { role: 'Admin', email: 'admin@gmail.com', password: 'Admin123' },
-      { role: 'Teacher', email: 'teacher@gmail.com', password: 'Teacher123' },
-      { role: 'Student', email: 'student@gmail.com', password: 'Student123' },
-    ],
-  },
-  {
-    id: 2,
-    title: 'DigiCam Market',
-    description: 'Full-stack camera e-commerce platform for shoppers and store administrators.',
-    longDescription: 'DigiCam Market is a real-world commerce platform where customers can discover camera gear, complete purchases smoothly, and manage their shopping activity, while administrators run products, orders, promotions, and operational settings from a dedicated dashboard.',
-    image: '/digiCamCoverPic.png',
-    technologies: ['Next.js', 'Tailwind CSS', 'MongoDB', 'NextAuth.js', 'Redux Toolkit', 'TanStack Query', 'Framer Motion'],
-    liveUrl: 'https://digicammarket.com',
-    githubUrl: 'https://github.com/rianhasansiam/digicam',
-    featured: true,
-    tag: 'E-Commerce',
-    panels: [
-      { title: 'Customer Storefront', description: 'Browse products by category, search and filter inventory, inspect product details, save wishlist items, manage carts, apply coupons, complete checkout, upload advance-payment proof, and manage profile, orders, and reviews.' },
-      { title: 'Admin Dashboard', description: 'Manage products, users, orders, categories, customer reviews, homepage banners, coupons, sales campaigns, shipping and tax settings, customer messages, and revenue or investment tracking.' },
-    ],
-    highlights: [
-      'Role-based admin access control',
-      'Secure authentication with credentials and Google OAuth',
-      'API origin checks and protected route handling',
-      'Server-side stock and price verification during order creation',
-      'Product, review, and API caching with on-demand invalidation',
-      'Centralized state and reusable data hooks',
-      'Dynamic admin tooling for promotions, banners, and store configuration',
-      'Responsive storefront and dashboard UI',
-    ],
-  },
-  {
-    id: 3,
-    title: 'EngineersGadget',
-    description: 'Full-stack e-commerce platform for tech gadgets, electronics, and engineering tools.',
-    longDescription: 'EngineersGadget is a real-world online shopping system focused on product discovery, smooth purchasing flows, and practical store management from a single platform. It brings together a responsive storefront, account features, order workflows, and an admin dashboard for day-to-day commerce operations.',
-    image: '/EngineersGadget.png',
-    technologies: ['Next.js 16', 'TypeScript', 'Tailwind CSS 4', 'MongoDB', 'NextAuth.js', 'Redux Toolkit', 'React Query', 'Framer Motion'],
-    liveUrl: 'https://engineersgadget.com.bd',
-    featured: true,
-    tag: 'E-Commerce',
-    panels: [
-      { title: 'Customer Shopping Experience', description: 'Browse featured products, categories, product details, advanced filters, search, wishlist, cart, and a responsive storefront experience.' },
-      { title: 'User Account Features', description: 'Use email and password or Google authentication, manage profiles, review order history, submit reviews, and follow personalized shopping flows.' },
-      { title: 'Checkout & Orders', description: 'Move through a structured checkout flow with coupon support, address handling, order placement, and order tracking.' },
-      { title: 'Admin Dashboard', description: 'Manage products, categories, orders, customers, coupons, homepage hero slides, store settings, and dashboard insights from one panel.' },
-    ],
-    highlights: [
-      'Role-based access control for admin-only operations',
-      'Secure authentication with credentials and Google OAuth',
-      'Protected API routes for users, orders, reviews, and store management',
-      'Centralized client state with Redux Toolkit',
-      'React Query caching with on-demand invalidation',
-      'SEO metadata, structured data, and dynamic sitemap generation',
-      'Responsive, production-minded e-commerce UI',
-      'Modular full-stack architecture with scalable API routes',
-    ],
-  },
-  {
-    id: 4,
-    title: 'Sahaba Store',
-    description: 'Full-stack e-commerce platform for smooth shopping flows and practical admin-side store management.',
-    longDescription: 'Sahaba Store is a complete online shopping system where customers can discover products, save favorites, place orders, and move through a polished checkout flow, while admins manage core store operations from a dedicated dashboard.',
-    image: '/sahaba-store.png',
-    technologies: ['Vite', 'Tailwind CSS', 'DaisyUI', 'Firebase Auth', 'TanStack Query', 'Axios', 'Express.js', 'Node.js', 'MongoDB'],
-    liveUrl: 'https://sahaba-store.vercel.app',
-    githubUrl: 'https://github.com/rianhasansiam/sahaba_store',
-    featured: true,
-    tag: 'E-Commerce',
-    panels: [
-      { title: 'Customer Storefront', description: 'Browse products by category, view detailed product pages, add items to cart or wishlist, apply coupon codes, complete checkout, and receive order confirmation.' },
-      { title: 'Admin Panel', description: 'Manage users, categories, products, orders, coupon codes, and store activity through a responsive dashboard interface.' },
-    ],
-    highlights: [
-      'Full-stack e-commerce workflow',
-      'Firebase-based authentication',
-      'Product, category, and coupon management',
-      'Cart and wishlist handling',
-      'Checkout flow with coupon discounts',
-      'Order creation and order-status management',
-      'Responsive storefront and admin dashboard',
-      'REST API integration with MongoDB persistence',
-    ],
-  },
-  {
-    id: 5,
-    title: 'COZYSTAY Hotel',
-    description: 'Modern hotel booking platform for room discovery, secure reservations, and smooth booking management.',
-    longDescription: 'COZYSTAY is a guest-focused hospitality web app where users can explore rooms, review amenities, make reservations, manage bookings, and share feedback from one responsive interface.',
-    image: '/assignment11.png',
-    technologies: ['Vite', 'Tailwind CSS', 'DaisyUI', 'Firebase Auth', 'Axios', 'React Hook Form', 'React DatePicker', 'React Leaflet', 'Swiper'],
-    liveUrl: 'https://hotel-cozystay-client-side.vercel.app',
-    githubUrl: 'https://github.com/rianhasansiam/Hotel_COZYSTAY_Client_Side',
-    featured: false,
-    tag: 'Hospitality',
-    panels: [
-      { title: 'Room Discovery', description: 'Browse featured rooms, explore detailed room pages, compare amenities, view pricing, and filter rooms by budget.' },
-      { title: 'Reservation Workflow', description: 'Authenticated users can book rooms with check-in and check-out dates, guest counts, room quantity, and live total-cost calculation.' },
-      { title: 'Booking Management', description: 'Users can view reservations, update booking details, and cancel bookings through a protected account flow.' },
-      { title: 'Review System', description: 'Guests can submit feedback tied to their bookings, while the app checks for existing reviews before allowing duplicate submissions.' },
-    ],
-    highlights: [
-      'Protected routes for booking-related actions',
-      'Firebase authentication with backend JWT session sync',
-      'Reservation create, update, and cancel flows',
-      'Room filtering and dynamic room detail loading',
-      'Booking-linked review submission',
-      'Interactive map and carousel-based presentation',
-      'Responsive UI with reusable component structure',
-      'Clean production build and lint-ready frontend code',
-    ],
-  },
-]
 
 const Projects = () => {
   const sectionRef = useRef(null)
@@ -202,7 +61,7 @@ const Projects = () => {
 
         <div className="container-custom relative z-10 px-4 sm:px-6 lg:px-8">
 
-          {/* ── Section Header ── */}
+          {/* â”€â”€ Section Header â”€â”€ */}
           <div ref={headingRef} className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
               <p className="text-[11px] uppercase tracking-[0.3em] text-purple-400/60 mb-2 font-medium">
@@ -227,7 +86,7 @@ const Projects = () => {
             </div>
           </div>
 
-          {/* ── Featured Card ── */}
+          {/* â”€â”€ Featured Card â”€â”€ */}
           <div
             ref={el => (cardsRef.current[0] = el)}
             className="pj-featured group mb-6"
@@ -235,8 +94,9 @@ const Projects = () => {
             <div className="pj-featured-img">
               <Image
                 src={featuredProject.image}
-                alt={featuredProject.title}
+                alt={`${featuredProject.title} project screenshot`}
                 fill
+                sizes="(max-width: 768px) 100vw, 60vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#070714]/90 via-[#070714]/60 to-transparent" />
@@ -295,7 +155,7 @@ const Projects = () => {
             </div>
           </div>
 
-          {/* ── Project Grid ── */}
+          {/* â”€â”€ Project Grid â”€â”€ */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
             {gridProjects.map((p, i) => (
               <div
@@ -306,8 +166,9 @@ const Projects = () => {
                 <div className="pj-card-img relative">
                   <Image
                     src={p.image}
-                    alt={p.title}
+                    alt={`${p.title} project screenshot`}
                     fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#070714]/85 via-[#070714]/30 to-transparent" />
@@ -360,7 +221,7 @@ const Projects = () => {
             ))}
           </div>
 
-          {/* ── CTA Strip ── */}
+          {/* â”€â”€ CTA Strip â”€â”€ */}
           <div className="pj-cta-strip">
             <div>
               <p className="text-[11px] uppercase tracking-[0.3em] text-purple-400/60 mb-1 font-medium">
@@ -382,7 +243,7 @@ const Projects = () => {
         </div>
       </div>
 
-      {/* ── Detail Modal ── */}
+      {/* â”€â”€ Detail Modal â”€â”€ */}
       {selected && (
         <>
           <div
@@ -400,7 +261,7 @@ const Projects = () => {
               </button>
 
               <div className="relative w-full h-44 md:h-64 rounded-xl overflow-hidden mb-5">
-                <Image src={selected.image} alt={selected.title} fill className="object-cover" />
+                <Image src={selected.image} alt={`${selected.title} project screenshot`} fill sizes="(max-width: 896px) 100vw, 896px" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070714]/70 to-transparent" />
               </div>
 

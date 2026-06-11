@@ -50,7 +50,7 @@ const Education = () => {
                   <div className="glass-card p-7 group hover:border-purple-500/20 transition-all duration-500 relative overflow-hidden">
                     <div className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-[0.04] transition-opacity duration-500`} />
                     <div className="relative z-10">
-                      <Image src={item.icon} alt="education icon" width={36} height={36} unoptimized className="mb-4" />
+                      <Image src={item.icon} alt={`${item.degree} icon`} width={36} height={36} unoptimized className="mb-4" />
                       <h3 className="text-lg font-bold text-white mb-1">{item.degree}</h3>
                       <div className="flex flex-wrap gap-3 mb-3 text-xs text-white/30"><span>📅 {item.duration}</span><span>📍 {item.location}</span></div>
                       <h4 className="text-sm font-semibold text-purple-400/80 mb-3">{item.institution}</h4>
