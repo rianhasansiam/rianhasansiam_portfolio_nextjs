@@ -7,37 +7,37 @@ export async function GET() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://rianhasansiam.me"
+        "item": "https://rianhasansiam.dev"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "About",
-        "item": "https://rianhasansiam.me/#about"
+        "item": "https://rianhasansiam.dev/#about"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Skills",
-        "item": "https://rianhasansiam.me/#skills"
+        "item": "https://rianhasansiam.dev/#skills"
       },
       {
         "@type": "ListItem",
         "position": 4,
         "name": "Projects",
-        "item": "https://rianhasansiam.me/#projects"
+        "item": "https://rianhasansiam.dev/#projects"
       },
       {
         "@type": "ListItem",
         "position": 5,
         "name": "Education",
-        "item": "https://rianhasansiam.me/#education"
+        "item": "https://rianhasansiam.dev/#education"
       },
       {
         "@type": "ListItem",
         "position": 6,
         "name": "Contact",
-        "item": "https://rianhasansiam.me/#contact"
+        "item": "https://rianhasansiam.dev/#contact"
       }
     ]
   }

@@ -4,7 +4,7 @@ A modern, responsive portfolio website built with Next.js, showcasing my journey
 
 ## 🌟 Live Demo
 
-🔗 **Website**: [https://rianhasansiam.me](https://rianhasansiam.me)
+🔗 **Website**: [https://rianhasansiam.dev](https://rianhasansiam.dev)
 
 ## � Preview
 
@@ -305,7 +305,7 @@ This project is open source and available under the [MIT License](LICENSE).
 
 **Rian Hasan Siam** - Full Stack Developer passionate about creating innovative web solutions.
 
-- 🌐 **Website**: [rianhasansiam.me](https://rianhasansiam.me)
+- 🌐 **Website**: [rianhasansiam.me](https://rianhasansiam.dev)
 - 📧 **Email**: rianhasan1971@gmail.com
 - 💼 **LinkedIn**: [rian-hasan-siam](https://linkedin.com/in/rian-hasan-siam)
 - 🐱 **GitHub**: [rianhasansiam](https://github.com/rianhasansiam)

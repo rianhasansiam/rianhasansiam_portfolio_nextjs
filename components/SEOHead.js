@@ -5,7 +5,7 @@ const SEOHead = ({
   description = "Experienced Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies. Based in Dhaka, Bangladesh. View my portfolio showcasing 50+ projects and 2+ years of experience.",
   keywords = "Rian Hasan Siam, Full Stack Developer, React, Next.js, JavaScript, Web Development, Portfolio",
   image = "/og-image.jpg",
-  url = "https://rianhasansiam.me",
+  url = "https://rianhasansiam.dev",
   type = "website"
 }) => {
   const structuredData = {
@@ -18,12 +18,12 @@ const SEOHead = ({
     "author": {
       "@type": "Person",
       "name": "Rian Hasan Siam",
-      "url": "https://rianhasansiam.me"
+      "url": "https://rianhasansiam.dev"
     },
     "publisher": {
       "@type": "Person",
       "name": "Rian Hasan Siam",
-      "url": "https://rianhasansiam.me"
+      "url": "https://rianhasansiam.dev"
     },
     "dateModified": new Date().toISOString(),
     "datePublished": new Date().toISOString()

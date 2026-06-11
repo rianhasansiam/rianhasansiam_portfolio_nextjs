@@ -4,7 +4,7 @@ import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { CustomToastProvider } from '../components/CustomToast'
 
-const siteUrl = 'https://rianhasansiam.me'
+const siteUrl = 'https://rianhasansiam.dev'
 const siteName = 'Rian Hasan Siam Portfolio'
 const pageTitle = 'Rian Hasan Siam - Full Stack Developer | React & Next.js Expert'
 const pageDescription = 'Full Stack Developer from Dhaka, Bangladesh specializing in React, Next.js, Node.js, scalable web apps, and production-ready digital products.'

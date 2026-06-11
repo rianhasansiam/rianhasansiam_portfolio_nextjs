@@ -4,7 +4,7 @@ export async function GET() {
     "@type": "SearchAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://rianhasansiam.me/?q={search_term_string}",
+      "urlTemplate": "https://rianhasansiam.dev/?q={search_term_string}",
       "actionPlatform": [
         "http://schema.org/DesktopWebPlatform",
         "http://schema.org/MobileWebPlatform"

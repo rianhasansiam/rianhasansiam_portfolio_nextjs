@@ -6,13 +6,13 @@ export async function GET() {
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
-    <loc>https://rianhasansiam.me</loc>
+    <loc>https://rianhasansiam.dev</loc>
     <lastmod>${lastModified}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rianhasansiam.me/Rian_Hasan_Siam_CV.pdf</loc>
+    <loc>https://rianhasansiam.dev/Rian_Hasan_Siam_CV.pdf</loc>
     <lastmod>${lastModified}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

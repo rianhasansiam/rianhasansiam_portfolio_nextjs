@@ -5,7 +5,7 @@ Disallow: /api/
 Disallow: /admin/
 Disallow: /private/
 
-Sitemap: https://rianhasansiam.me/sitemap.xml
+Sitemap: https://rianhasansiam.dev/sitemap.xml
 Host: rianhasansiam.me`
 
   return new Response(robots, {

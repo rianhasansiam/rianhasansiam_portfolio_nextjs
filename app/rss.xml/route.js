@@ -5,8 +5,8 @@ export async function GET() {
   <channel>
     <title>Rian Hasan Siam - Full Stack Developer</title>
     <description>Portfolio and professional updates from Rian Hasan Siam, Full Stack Developer specializing in React, Next.js, and modern web technologies.</description>
-    <link>https://rianhasansiam.me</link>
-    <atom:link href="https://rianhasansiam.me/rss.xml" rel="self" type="application/rss+xml"/>
+    <link>https://rianhasansiam.dev</link>
+    <atom:link href="https://rianhasansiam.dev/rss.xml" rel="self" type="application/rss+xml"/>
     <language>en-us</language>
     <lastBuildDate>${publishedAt}</lastBuildDate>
     <generator>Next.js</generator>
@@ -17,17 +17,17 @@ export async function GET() {
     <category>Programming</category>
     <ttl>1440</ttl>
     <image>
-      <url>https://rianhasansiam.me/rianface.jpg</url>
+      <url>https://rianhasansiam.dev/rianface.jpg</url>
       <title>Rian Hasan Siam</title>
-      <link>https://rianhasansiam.me</link>
+      <link>https://rianhasansiam.dev</link>
       <width>144</width>
       <height>144</height>
     </image>
     <item>
       <title>Full Stack Developer Portfolio - Rian Hasan Siam</title>
       <description>Professional portfolio showcasing 50+ projects and 2+ years of experience in React, Next.js, Node.js, and modern web technologies.</description>
-      <link>https://rianhasansiam.me</link>
-      <guid isPermaLink="true">https://rianhasansiam.me</guid>
+      <link>https://rianhasansiam.dev</link>
+      <guid isPermaLink="true">https://rianhasansiam.dev</guid>
       <pubDate>${publishedAt}</pubDate>
       <category>Portfolio</category>
       <category>Full Stack Development</category>
