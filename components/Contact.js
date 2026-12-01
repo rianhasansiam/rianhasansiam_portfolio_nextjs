@@ -10,19 +10,24 @@ import emailjs from '@emailjs/browser'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const contactEmail = 'rianhasan1971@gmail.com'
+const emailServiceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_yrlxuma'
+const emailTemplateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'template_0217uod'
+const emailPublicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'TLs9u-trXhMYUsnMT'
+
 const Contact = () => {
   const sectionRef = useRef(null)
   const headingRef = useRef(null)
   const leftRef = useRef(null)
   const rightRef = useRef(null)
-  const form = useRef()
+  const submissionInFlight = useRef(false)
   const { toast } = useToast()
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
   const [errors, setErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const contactInfo = [
-    { icon: Mail, title: 'Email', value: 'rianhasan1971@gmail.com', href: 'mailto:rianhasan1971@gmail.com' },
+    { icon: Mail, title: 'Email', value: contactEmail, href: `mailto:${contactEmail}` },
     { icon: Phone, title: 'Phone', value: '+880 1932600504', href: 'tel:+8801932600504' },
     { icon: MapPin, title: 'Location', value: 'Dhaka, Bangladesh', href: '#' },
   ]
@@ -35,6 +40,7 @@ const Contact = () => {
   ]
 
   const validateField = (name, value) => {
+    value = value.trim()
     switch (name) {
       case 'name': return value.length < 2 ? 'Min 2 characters' : ''
       case 'email': return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? 'Invalid email' : ''
@@ -43,17 +49,59 @@ const Contact = () => {
       default: return ''
     }
   }
-  const handleInputChange = (e) => { const { name, value } = e.target; setFormData(p => ({ ...p, [name]: value })); setErrors(p => ({ ...p, [name]: validateField(name, value) })) }
+  const handleInputChange = (e) => {
+    const { name, value } = e.target
+    setFormData(prev => ({ ...prev, [name]: value }))
+    setErrors(prev => ({ ...prev, [name]: validateField(name, value) }))
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
-    const newErrors = {}; Object.keys(formData).forEach(k => { newErrors[k] = validateField(k, formData[k]) }); setErrors(newErrors)
-    if (Object.values(newErrors).some(err => err !== '')) { toast.error('Please fix errors'); return }
+    if (submissionInFlight.current) return
+
+    const values = Object.fromEntries(Object.entries(formData).map(([key, value]) => [key, value.trim()]))
+    const newErrors = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, validateField(key, value)]))
+    setErrors(newErrors)
+
+    if (Object.values(newErrors).some(Boolean)) {
+      toast.error('Please check the highlighted fields.')
+      return
+    }
+
+    submissionInFlight.current = true
     setIsSubmitting(true)
+
     try {
-      await emailjs.send('service_yrlxuma', 'template_0217uod', { from_name: formData.name, user_email: formData.email, phone: 'N/A', message: `Subject: ${formData.subject}\n\n${formData.message}`, visit_time: new Date().toLocaleString() }, 'TLs9u-trXhMYUsnMT')
-      toast.success('Message sent!'); setFormData({ name: '', email: '', subject: '', message: '' })
-    } catch { toast.error('Failed to send. Try again.') }
-    setIsSubmitting(false)
+      await emailjs.send(emailServiceId, emailTemplateId, {
+        from_name: values.name,
+        from_email: values.email,
+        reply_to: values.email,
+        // Keep the existing template's sender variable supported, too.
+        user_email: values.email,
+        to_email: contactEmail,
+        subject: values.subject,
+        phone: 'N/A',
+        message: `Subject: ${values.subject}\n\n${values.message}`,
+        visit_time: new Date().toLocaleString(),
+      }, { publicKey: emailPublicKey })
+
+      toast.success('Message sent! I will get back to you soon.')
+      setFormData({ name: '', email: '', subject: '', message: '' })
+      setErrors({})
+    } catch (error) {
+      console.error('Failed to send contact message:', error)
+
+      if (!navigator.onLine || error instanceof TypeError) {
+        toast.error('Could not connect. Check your internet connection and try again.')
+      } else if (error.status === 429) {
+        toast.error('Too many requests. Please wait a moment before trying again.')
+      } else {
+        toast.error(`Message could not be sent. Please try again or email ${contactEmail}.`)
+      }
+    } finally {
+      submissionInFlight.current = false
+      setIsSubmitting(false)
+    }
   }
 
   useEffect(() => {
@@ -96,16 +144,18 @@ const Contact = () => {
             <div ref={rightRef}>
               <div className="glass-card p-7">
                 <h3 className="text-lg font-bold text-white mb-6">Send Message</h3>
-                <form ref={form} onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div><label className="block text-xs font-medium text-white/30 mb-2">Your Name</label><input type="text" name="name" value={formData.name} onChange={handleInputChange} className="form-input-scroll" placeholder="Your Name" />{errors.name && <p className="text-red-400/80 text-xs mt-1">{errors.name}</p>}</div>
-                    <div><label className="block text-xs font-medium text-white/30 mb-2">Your Email</label><input type="email" name="email" value={formData.email} onChange={handleInputChange} className="form-input-scroll" placeholder="hello@example.com" />{errors.email && <p className="text-red-400/80 text-xs mt-1">{errors.email}</p>}</div>
-                  </div>
-                  <div><label className="block text-xs font-medium text-white/30 mb-2">Subject</label><input type="text" name="subject" value={formData.subject} onChange={handleInputChange} className="form-input-scroll" placeholder="Project Discussion" />{errors.subject && <p className="text-red-400/80 text-xs mt-1">{errors.subject}</p>}</div>
-                  <div><label className="block text-xs font-medium text-white/30 mb-2">Message</label><textarea name="message" value={formData.message} onChange={handleInputChange} rows={5} className="form-input-scroll resize-none" placeholder="Tell me about your project..." />{errors.message && <p className="text-red-400/80 text-xs mt-1">{errors.message}</p>}</div>
-                  <button type="submit" disabled={isSubmitting} className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50">
-                    {isSubmitting ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Sending...</> : <><Send size={16} /> Send Message</>}
-                  </button>
+                <form onSubmit={handleSubmit} noValidate aria-busy={isSubmitting}>
+                  <fieldset disabled={isSubmitting} className="space-y-5">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <div><label htmlFor="contact-name" className="block text-xs font-medium text-white/30 mb-2">Your Name</label><input id="contact-name" type="text" name="name" autoComplete="name" required value={formData.name} onChange={handleInputChange} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'contact-name-error' : undefined} className="form-input-scroll" placeholder="Your Name" />{errors.name && <p id="contact-name-error" className="text-red-400/80 text-xs mt-1">{errors.name}</p>}</div>
+                      <div><label htmlFor="contact-email" className="block text-xs font-medium text-white/30 mb-2">Your Email</label><input id="contact-email" type="email" name="email" autoComplete="email" required value={formData.email} onChange={handleInputChange} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'contact-email-error' : undefined} className="form-input-scroll" placeholder="hello@example.com" />{errors.email && <p id="contact-email-error" className="text-red-400/80 text-xs mt-1">{errors.email}</p>}</div>
+                    </div>
+                    <div><label htmlFor="contact-subject" className="block text-xs font-medium text-white/30 mb-2">Subject</label><input id="contact-subject" type="text" name="subject" required value={formData.subject} onChange={handleInputChange} aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? 'contact-subject-error' : undefined} className="form-input-scroll" placeholder="Project Discussion" />{errors.subject && <p id="contact-subject-error" className="text-red-400/80 text-xs mt-1">{errors.subject}</p>}</div>
+                    <div><label htmlFor="contact-message" className="block text-xs font-medium text-white/30 mb-2">Message</label><textarea id="contact-message" name="message" required value={formData.message} onChange={handleInputChange} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'contact-message-error' : undefined} rows={5} className="form-input-scroll resize-none" placeholder="Tell me about your project..." />{errors.message && <p id="contact-message-error" className="text-red-400/80 text-xs mt-1">{errors.message}</p>}</div>
+                    <button type="submit" disabled={isSubmitting} className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-50">
+                      {isSubmitting ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Sending...</> : <><Send size={16} /> Send Message</>}
+                    </button>
+                  </fieldset>
                 </form>
               </div>
             </div>

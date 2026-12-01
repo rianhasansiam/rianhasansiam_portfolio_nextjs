@@ -139,14 +139,14 @@ portfolio-nextjs/
    ```
 
 3. **Set up EmailJS credentials**
-   
-   Update the EmailJS credentials directly in the `Contact.js` file:
-   ```javascript
-   // Inside the Contact.js file
-   const serviceId = 'your_service_id_here';
-   const templateId = 'your_template_id_here';
-   const publicKey = 'your_public_key_here';
+
+   The current public EmailJS identifiers remain the defaults. To use a different
+   service or template, copy the example configuration and update `.env.local`:
+   ```bash
+   cp .env.example .env.local
    ```
+   Restart the development server after changing these values. For deployment,
+   set the same variables in your hosting environment and rebuild.
 
 4. **Run the development server**
    ```bash
@@ -182,25 +182,37 @@ To enable the contact form functionality:
 
 3. **Create Email Template**
    - Go to Email Templates and create a new template
-   - Use these template variables:
+   - Set **To Email** to `rianhasan1971@gmail.com` (or `{{to_email}}`)
+   - Keep **From Email** as the email service's authenticated/default address
+   - Set **Reply To** to `{{reply_to}}`
+   - Use these template variables for the subject and body:
      ```
      From: {{from_name}} ({{from_email}})
      Subject: {{subject}}
      Message: {{message}}
      ```
    - Note down your **Template ID**
+   - The form also supplies `user_email`, `phone`, and `visit_time` for the existing template
 
 4. **Get Public Key**
    - Go to Account → API Keys
    - Copy your **Public Key**
 
-5. **Update EmailJS credentials directly in the code**
-   ```javascript
-   // In components/Contact.js
-   const serviceId = 'your_service_id';
-   const templateId = 'your_template_id';  
-   const publicKey = 'your_public_key';
+5. **Configure the public identifiers**
+   ```dotenv
+   NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
+   NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
+   NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=your_public_key
    ```
+   Set these in `.env.local` or your hosting environment. These are browser public
+   identifiers; never put an EmailJS private key or email password in a
+   `NEXT_PUBLIC_` variable.
+
+If sending still fails, the browser console logs the EmailJS status and response.
+Verify that the configured service and template are active, the email service is
+connected, and any EmailJS origin allowlist includes your domain and localhost
+for development. The form preserves the message on failure so the visitor can retry.
+See the [EmailJS send documentation](https://www.emailjs.com/docs/sdk/send/).
 
 ## 🎨 Customization Guide
 

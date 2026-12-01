@@ -54,7 +54,8 @@ export function CustomToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ toast, removeToast }}>
       {children}
-      <div className="fixed top-4 right-4 z-50 space-y-2">
+      {/* Keep notifications above the navbar (9990) and scroll progress (9999). */}
+      <div className="pointer-events-none fixed top-4 left-4 right-4 z-[10000] space-y-2 sm:left-auto sm:w-96">
         <AnimatePresence>
           {toasts.map((toast) => (
             <motion.div
@@ -63,11 +64,13 @@ export function CustomToastProvider({ children }) {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 300, scale: 0.8 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
+              role={toast.type === 'error' ? 'alert' : 'status'}
+              aria-atomic="true"
               className={`
-                max-w-sm p-4 rounded-lg shadow-lg backdrop-blur-sm border
+                pointer-events-auto w-full p-4 rounded-lg shadow-lg backdrop-blur-sm border
                 ${toast.type === 'success' 
-                  ? 'bg-green-500/90 border-green-400 text-white' 
-                  : 'bg-red-500/90 border-red-400 text-white'
+                  ? 'bg-green-700/95 border-green-400 text-white'
+                  : 'bg-red-700/95 border-red-400 text-white'
                 }
               `}
             >
@@ -79,8 +82,10 @@ export function CustomToastProvider({ children }) {
                     <XCircle className="w-5 h-5" />
                   )}
                 </div>
-                <p className="text-sm font-medium flex-1">{toast.message}</p>
+                <p className="min-w-0 break-words text-sm font-medium flex-1">{toast.message}</p>
                 <button
+                  type="button"
+                  aria-label="Dismiss notification"
                   onClick={() => removeToast(toast.id)}
                   className="flex-shrink-0 p-1 hover:bg-white/20 rounded transition-colors"
                 >
